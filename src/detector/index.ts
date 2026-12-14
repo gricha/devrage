@@ -164,7 +164,8 @@ const WORDLIST: WordDef[] = [
  * This directly normalizes to the root word.
  */
 function collapseRepeats(text: string): string {
-  return text.replace(/(.)\1+/g, "$1");
+  // Pad shortened words so later matches keep their original positions.
+  return text.replace(/\w+/g, (word) => word.replace(/(.)\1+/g, "$1").padEnd(word.length));
 }
 
 /**
